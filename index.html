@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقييم جاهزية القائد الرقمي</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts (Cairo for a modern Arabic look) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        .bounce-slow {
+            animation: bounce 2s infinite;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Print Styles */
+        @media print {
+            body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            .print-bg-white { background-color: white !important; }
+            .print-border-none { border: none !important; }
+            .print-shadow-none { box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen text-gray-800">
+
+    <!-- 1. LOGIN SCREEN -->
+    <div id="screen-login" class="min-h-screen flex items-center justify-center p-4">
+        <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 fade-in-up">
+            <div class="bg-gradient-to-br from-indigo-600 to-violet-700 p-10 text-center text-white relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+                <i data-lucide="award" class="w-14 h-14 mx-auto mb-6 relative z-10 drop-shadow-md"></i>
+                <h1 class="text-3xl font-extrabold mb-2 relative z-10">تقييم القائد الرقمي</h1>
+                <p class="text-indigo-100 text-sm font-medium relative z-10 tracking-wide">Digital Leadership Maturity Test</p>
+            </div>
+            <div class="p-8 space-y-6">
+                <div class="space-y-2">
+                    <label class="text-gray-700 text-sm font-bold mr-1">الاسم الكريم</label>
+                    <div class="relative group">
+                        <i data-lucide="user" class="absolute right-4 top-3.5 text-gray-400 w-5 h-5"></i>
+                        <input type="text" id="input-name" class="w-full pr-12 pl-4 py-3.5 bg-gray-50 border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all shadow-sm" placeholder="أدخل اسمك هنا">
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-gray-700 text-sm font-bold mr-1">جهة العمل <span class="text-gray-400 font-normal text-xs">(اختياري)</span></label>
+                    <div class="relative group">
+                        <i data-lucide="briefcase" class="absolute right-4 top-3.5 text-gray-400 w-5 h-5"></i>
+                        <input type="text" id="input-workplace" class="w-full pr-12 pl-4 py-3.5 bg-gray-50 border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all shadow-sm" placeholder="أدخل جهة العمل">
+                    </div>
+                </div>
+                <button onclick="goToInstructions()" id="btn-login" class="w-full py-4 rounded-2xl font-bold text-white bg-gray-300 cursor-not-allowed flex items-center justify-center gap-2 mt-4 transition-all" disabled>
+                    التالي <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. INSTRUCTIONS SCREEN -->
+    <div id="screen-instructions" class="hidden min-h-screen flex items-center justify-center p-4">
+        <div class="max-w-md w-full bg-white rounded-3xl shadow-xl overflow-hidden fade-in border border-gray-100">
+            <div class="p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center flex items-center justify-center gap-2">
+                    <i data-lucide="book-open" class="text-indigo-500 w-6 h-6"></i> تعليمات الاختبار
+                </h2>
+                
+                <div class="space-y-6 text-right text-gray-600 mb-10">
+                    <div class="flex gap-4 p-4 bg-blue-50 rounded-2xl border border-blue-100">
+                        <div class="bg-blue-600 h-8 w-8 rounded-full flex items-center justify-center text-white font-bold shrink-0 shadow-md">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">هيكلة الاختبار</h4>
+                            <p class="text-sm">يتكون من <span class="font-bold text-blue-700">15 سؤالاً</span> دقيقاً موزعة على 5 محاور.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 p-4 bg-purple-50 rounded-2xl border border-purple-100">
+                         <div class="bg-purple-600 h-8 w-8 rounded-full flex items-center justify-center text-white font-bold shrink-0 shadow-md">2</div>
+                         <div>
+                            <h4 class="font-bold text-gray-800 mb-1">آلية التقييم</h4>
+                            <p class="text-sm mb-2">اختر الدرجة التي تمثلك بصدق (1 إلى 5).</p>
+                         </div>
+                    </div>
+                    <div class="flex gap-4 p-4 bg-orange-50 rounded-2xl border border-orange-100">
+                         <div class="bg-orange-500 h-8 w-8 rounded-full flex items-center justify-center text-white font-bold shrink-0 shadow-md">3</div>
+                         <div>
+                           <h4 class="font-bold text-gray-800 mb-1">المصداقية</h4>
+                           <p class="text-sm">يرجى الإجابة <span class="font-bold text-orange-600">بشفافية تامة</span> للحصول على تحليل دقيق.</p>
+                         </div>
+                    </div>
+                </div>
+
+                <button onclick="startQuiz()" class="w-full bg-gray-900 hover:bg-black text-white py-4 rounded-2xl font-bold shadow-xl transition-all transform hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-2">
+                    ابدأ الاختبار الآن <i data-lucide="target" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. QUIZ SCREEN -->
+    <div id="screen-quiz" class="hidden min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-blue-600 shadow-md p-4 z-10 sticky top-0 text-white">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex justify-between items-center mb-4 relative">
+                    <!-- Right: Name -->
+                    <div class="flex items-center gap-2">
+                        <div class="w-10 h-10 rounded-xl bg-blue-500/50 border border-blue-400 flex items-center justify-center text-white shadow-sm">
+                            <i data-lucide="user" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-blue-200 block leading-none mb-1">الاسم</span>
+                            <h2 id="display-name" class="font-bold text-sm md:text-base leading-none">...</h2>
+                        </div>
+                    </div>
+
+                    <!-- Center: Workplace -->
+                    <div id="display-workplace-container" class="hidden md:flex absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 items-center gap-2 bg-blue-700/50 px-4 py-1.5 rounded-full border border-blue-500/30">
+                        <i data-lucide="briefcase" class="w-3.5 h-3.5 text-blue-200"></i>
+                        <span id="display-workplace" class="text-xs font-medium text-white">...</span>
+                    </div>
+
+                    <!-- Left: Points -->
+                    <div class="flex items-center gap-2">
+                        <div class="text-left">
+                            <span class="text-[10px] text-blue-200 block leading-none mb-1">النقاط</span>
+                            <span id="display-score" class="font-mono font-bold text-lg leading-none">0</span>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-blue-500/50 border border-blue-400 flex items-center justify-center text-yellow-300 shadow-sm">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Progress Bar -->
+                <div class="h-2 bg-blue-900/30 rounded-full overflow-hidden w-full">
+                    <div id="progress-bar" class="h-full bg-gradient-to-l from-yellow-300 to-orange-400 transition-all duration-500 ease-out shadow-[0_0_10px_rgba(253,224,71,0.5)]" style="width: 0%"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Question Area -->
+        <main class="flex-1 flex items-center justify-center p-4">
+            <div id="question-container" class="max-w-2xl w-full transition-all duration-500 ease-out transform opacity-100 translate-x-0 scale-100">
+                <div class="bg-white rounded-[2rem] shadow-xl border border-gray-100 p-6 md:p-10 relative overflow-hidden">
+                    <!-- Background Elements -->
+                    <div id="q-bg-line" class="absolute top-0 right-0 w-full h-1.5 bg-gradient-to-l from-white"></div>
+                    <div id="q-bg-blob" class="absolute -top-10 -left-10 w-32 h-32 rounded-full opacity-10 blur-3xl"></div>
+
+                    <!-- Axis Badge -->
+                    <div id="q-badge" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold mb-6 border shadow-sm">
+                        <span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>
+                        <span id="q-axis">...</span>
+                    </div>
+
+                    <!-- Question Text -->
+                    <h3 id="q-text" class="text-2xl md:text-3xl font-extrabold text-gray-900 mb-12 leading-tight">...</h3>
+
+                    <!-- Rating Buttons -->
+                    <div class="grid grid-cols-5 gap-2 md:gap-4">
+                        <!-- Buttons generated by JS -->
+                        <button onclick="handleAnswer(1)" class="group relative flex flex-col items-center justify-center h-20 md:h-24 rounded-2xl border-2 border-red-50 hover:border-red-200 hover:bg-red-50 bg-white transition-all active:scale-95">
+                            <span class="text-2xl md:text-4xl font-bold text-gray-300 group-hover:text-red-500 transition-colors">1</span>
+                            <span class="text-[10px] font-medium mt-1 absolute bottom-2 opacity-0 group-hover:opacity-100 transition-opacity text-red-600">ضعيف جداً</span>
+                        </button>
+                        <button onclick="handleAnswer(2)" class="group relative flex flex-col items-center justify-center h-20 md:h-24 rounded-2xl border-2 border-gray-100 hover:border-indigo-200 hover:bg-indigo-50 bg-white transition-all active:scale-95">
+                            <span class="text-2xl md:text-4xl font-bold text-gray-300 group-hover:text-indigo-600 transition-colors">2</span>
+                        </button>
+                        <button onclick="handleAnswer(3)" class="group relative flex flex-col items-center justify-center h-20 md:h-24 rounded-2xl border-2 border-gray-100 hover:border-indigo-200 hover:bg-indigo-50 bg-white transition-all active:scale-95">
+                            <span class="text-2xl md:text-4xl font-bold text-gray-300 group-hover:text-indigo-600 transition-colors">3</span>
+                            <span class="text-[10px] font-medium mt-1 absolute bottom-2 opacity-0 group-hover:opacity-100 transition-opacity text-indigo-600">متوسط</span>
+                        </button>
+                        <button onclick="handleAnswer(4)" class="group relative flex flex-col items-center justify-center h-20 md:h-24 rounded-2xl border-2 border-gray-100 hover:border-indigo-200 hover:bg-indigo-50 bg-white transition-all active:scale-95">
+                            <span class="text-2xl md:text-4xl font-bold text-gray-300 group-hover:text-indigo-600 transition-colors">4</span>
+                        </button>
+                        <button onclick="handleAnswer(5)" class="group relative flex flex-col items-center justify-center h-20 md:h-24 rounded-2xl border-2 border-green-50 hover:border-green-200 hover:bg-green-50 bg-white transition-all active:scale-95">
+                            <span class="text-2xl md:text-4xl font-bold text-gray-300 group-hover:text-green-600 transition-colors">5</span>
+                            <span class="text-[10px] font-medium mt-1 absolute bottom-2 opacity-0 group-hover:opacity-100 transition-opacity text-green-600">ممتاز</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="p-4 text-center text-gray-400 text-xs font-medium tracking-widest pb-8">
+            السؤال <span id="q-current">1</span> <span class="text-gray-300 mx-2">/</span> <span id="q-total">15</span>
+        </footer>
+    </div>
+
+    <!-- 4. RESULT SCREEN -->
+    <div id="screen-result" class="hidden min-h-screen bg-gray-50 flex items-center justify-center p-4 print:p-0 print:bg-white print:block">
+        <div class="max-w-2xl w-full bg-white rounded-[2.5rem] print:rounded-none shadow-2xl print:shadow-none overflow-hidden fade-in-up border border-gray-100 print:border-none print:w-full print:max-w-none">
+            
+            <!-- Result Header -->
+            <div id="res-header" class="p-10 text-center relative overflow-hidden print:bg-white print:border-b-2 print:border-gray-200">
+                <div class="absolute top-0 left-0 w-full h-full opacity-5 bg-[url('https://www.transparenttextures.com/patterns/diamond-upholstery.png')] print:hidden"></div>
+                
+                <div class="relative z-10">
+                    <div class="inline-flex p-4 bg-white rounded-full shadow-lg mb-6 bounce-slow print:shadow-none print:border print:border-gray-200">
+                        <i id="res-icon" data-lucide="award" class="w-16 h-16"></i>
+                    </div>
+                    <h2 id="res-level" class="text-3xl md:text-4xl font-extrabold mb-3 tracking-tight">...</h2>
+                    <div id="res-badge" class="inline-flex items-center gap-2 px-5 py-2 rounded-full border bg-white/60 backdrop-blur-sm shadow-sm mt-2 print:bg-transparent print:border-none">
+                        <span class="text-sm font-semibold">المجموع النهائي:</span>
+                        <span id="res-score-final" class="text-2xl font-bold font-mono">0</span>
+                        <span class="text-sm opacity-60">/ 75</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-8 md:p-10 print:pt-4">
+                <!-- Details -->
+                <div class="flex flex-col md:flex-row items-center justify-between bg-gray-50 print:bg-transparent rounded-2xl p-4 mb-8 border border-gray-100 print:border-gray-200 text-center md:text-right">
+                    <div class="mb-2 md:mb-0">
+                        <span class="block text-xs text-gray-400 uppercase tracking-wide font-bold mb-1">الاسم</span>
+                        <span id="res-name" class="font-bold text-gray-800 text-lg">...</span>
+                    </div>
+                    <div id="res-workplace-container" class="md:border-r border-gray-200 md:pr-6">
+                        <span class="block text-xs text-gray-400 uppercase tracking-wide font-bold mb-1">الجهة</span>
+                        <span id="res-workplace" class="font-bold text-gray-800 text-lg">...</span>
+                    </div>
+                    <div class="md:border-r border-gray-200 md:pr-6 hidden print:block">
+                        <span class="block text-xs text-gray-400 uppercase tracking-wide font-bold mb-1">التاريخ</span>
+                        <span id="res-date" class="font-bold text-gray-800 text-lg">...</span>
+                    </div>
+                </div>
+
+                <!-- Analysis -->
+                <div class="space-y-6">
+                    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 print:shadow-none print:border print:border-gray-200">
+                        <h3 class="flex items-center gap-2 font-bold text-gray-800 mb-4 text-lg">
+                            <i data-lucide="activity" class="text-indigo-500 w-5 h-5"></i> تحليل المستوى
+                        </h3>
+                        <ul id="res-points" class="space-y-3">
+                            <!-- Points injected by JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Advice -->
+                    <div id="res-advice-box" class="rounded-2xl border p-6 print:bg-white print:border-gray-200">
+                        <h3 id="res-advice-title" class="flex items-center gap-2 font-bold mb-3 text-lg">
+                            <i data-lucide="lightbulb" class="w-5 h-5"></i> النصيحة والتوصيات
+                        </h3>
+                        <p id="res-advice-text" class="text-gray-700 leading-7 font-medium">...</p>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="mt-10 space-y-3 no-print">
+                    <button onclick="window.print()" class="w-full py-4 rounded-2xl font-bold text-white bg-gray-900 hover:bg-black transition-all transform active:scale-95 flex items-center justify-center gap-3 shadow-lg">
+                        <i data-lucide="printer" class="w-5 h-5"></i> طباعة / حفظ النتيجة (PDF)
+                    </button>
+                    <button onclick="restartTest()" class="w-full py-4 rounded-2xl font-bold text-gray-600 bg-gray-100 hover:bg-gray-200 transition-all transform active:scale-95 flex items-center justify-center gap-3 group">
+                        <i data-lucide="refresh-cw" class="w-5 h-5 group-hover:rotate-180 transition-transform duration-500"></i> إجراء تقييم جديد
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA ---
+        const axes = [
+            { id: 1, title: "المحور الأول: الرؤية الرقمية", color: "text-green-600", bgColor: "bg-green-100", borderColor: "border-green-500", questions: ["أملك رؤية واضحة لكيفية استخدام التقنية لتحسين العمل.", "أستطيع ربط التقنيات الرقمية بأهداف المؤسسة الاستراتيجية.", "أستطيع تفسير “لماذا نحتاج هذا التحول؟” للفريق بوضوح."] },
+            { id: 2, title: "المحور الثاني: المهارات الرقمية", color: "text-orange-600", bgColor: "bg-orange-100", borderColor: "border-orange-500", questions: ["أستخدم الأدوات الرقمية في عملي اليومي بكفاءة.", "أتابع التوجهات الرقمية الجديدة (AI – Data – Automation).", "أسعى لتطوير مهاراتي الرقمية باستمرار."] },
+            { id: 3, title: "المحور الثالث: اتخاذ القرار المبني على البيانات", color: "text-yellow-600", bgColor: "bg-yellow-100", borderColor: "border-yellow-500", questions: ["أعتمد على بيانات حقيقية لاتخاذ القرارات، وليس على الحدس فقط.", "أستطيع قراءة وتحليل تقارير البيانات الأساسية (Dashboards / KPIs).", "أشجع فريقي على استخدام البيانات لتنفيذ مهامهم."] },
+            { id: 4, title: "المحور الرابع: قيادة التغيير الرقمي", color: "text-blue-600", bgColor: "bg-blue-100", borderColor: "border-blue-500", questions: ["أتواصل مع فريقي بشكل فعّال عند حدوث تغييرات رقمية.", "أتعامل مع مقاومة التغيير بهدوء وخطط واضحة.", "أستطيع تحديد المخاطر الرقمية قبل وقوعها."] },
+            { id: 5, title: "المحور الخامس: التعاون الرقمي", color: "text-purple-600", bgColor: "bg-purple-100", borderColor: "border-purple-500", questions: ["أستخدم أدوات التعاون الرقمي (Teams – Miro – SharePoint) بفعالية.", "أشجع الفريق على مشاركة المعرفة والعمل التعاوني الرقمي.", "أستطيع قيادة فرق تعمل عن بُعد أو بشكل هجين."] }
+        ];
+
+        const allQuestions = axes.flatMap(axis => axis.questions.map(q => ({ 
+            text: q, 
+            axisTitle: axis.title, 
+            color: axis.color, 
+            borderColor: axis.borderColor, 
+            bgColor: axis.bgColor 
+        })));
+
+        // --- STATE ---
+        let currentQIndex = 0;
+        let scores = new Array(15).fill(0);
+        let userName = "";
+        let userWorkplace = "";
+
+        // --- INIT ICONS ---
+        lucide.createIcons();
+
+        // --- EVENT LISTENERS ---
+        const nameInput = document.getElementById('input-name');
+        const loginBtn = document.getElementById('btn-login');
+
+        nameInput.addEventListener('input', (e) => {
+            userName = e.target.value;
+            if (userName.trim()) {
+                loginBtn.disabled = false;
+                loginBtn.classList.remove('bg-gray-300', 'cursor-not-allowed');
+                loginBtn.classList.add('bg-indigo-600', 'hover:bg-indigo-700', 'shadow-indigo-200', 'shadow-lg', 'transform', 'hover:-translate-y-1', 'active:scale-95');
+            } else {
+                loginBtn.disabled = true;
+                loginBtn.classList.add('bg-gray-300', 'cursor-not-allowed');
+                loginBtn.classList.remove('bg-indigo-600', 'hover:bg-indigo-700', 'shadow-indigo-200', 'shadow-lg', 'transform', 'hover:-translate-y-1', 'active:scale-95');
+            }
+        });
+
+        // --- NAVIGATION FUNCTIONS ---
+        function switchScreen(hideId, showId) {
+            document.getElementById(hideId).classList.add('hidden');
+            document.getElementById(showId).classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function goToInstructions() {
+            userWorkplace = document.getElementById('input-workplace').value;
+            switchScreen('screen-login', 'screen-instructions');
+        }
+
+        function startQuiz() {
+            // Setup Header Info
+            document.getElementById('display-name').textContent = userName;
+            if (userWorkplace) {
+                document.getElementById('display-workplace').textContent = userWorkplace;
+                document.getElementById('display-workplace-container').classList.remove('hidden');
+                document.getElementById('display-workplace-container').classList.add('flex');
+            } else {
+                document.getElementById('display-workplace-container').classList.add('hidden');
+            }
+            
+            renderQuestion();
+            switchScreen('screen-instructions', 'screen-quiz');
+        }
+
+        // --- QUIZ LOGIC ---
+        function renderQuestion() {
+            const q = allQuestions[currentQIndex];
+            const qContainer = document.getElementById('question-container');
+            
+            // Reset Animation
+            qContainer.classList.remove('opacity-100', 'translate-x-0', 'scale-100');
+            qContainer.classList.add('opacity-0', 'translate-x-8', 'scale-95');
+
+            setTimeout(() => {
+                // Update Content
+                document.getElementById('q-text').textContent = q.text;
+                
+                const badge = document.getElementById('q-badge');
+                badge.className = `inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold mb-6 border shadow-sm ${q.bgColor} ${q.color} ${q.borderColor}`;
+                document.getElementById('q-axis').textContent = q.axisTitle;
+
+                const bgLine = document.getElementById('q-bg-line');
+                bgLine.className = `absolute top-0 right-0 w-full h-1.5 bg-gradient-to-l from-white via-${q.color.split('-')[1]}-200`; // Approximate mapping
+
+                const bgBlob = document.getElementById('q-bg-blob');
+                bgBlob.className = `absolute -top-10 -left-10 w-32 h-32 rounded-full opacity-10 blur-3xl ${q.bgColor}`;
+
+                // Update Footer & Progress
+                document.getElementById('q-current').textContent = currentQIndex + 1;
+                const totalScore = scores.reduce((a, b) => a + b, 0);
+                document.getElementById('display-score').textContent = totalScore;
+                
+                const progress = (currentQIndex / allQuestions.length) * 100;
+                document.getElementById('progress-bar').style.width = `${progress}%`;
+
+                // Show Animation
+                qContainer.classList.remove('opacity-0', 'translate-x-8', 'scale-95');
+                qContainer.classList.add('opacity-100', 'translate-x-0', 'scale-100');
+            }, 300);
+        }
+
+        function handleAnswer(score) {
+            scores[currentQIndex] = score;
+            
+            // Visual Feedback Logic (optional, maybe highlight button momentarily)
+            
+            if (currentQIndex < allQuestions.length - 1) {
+                currentQIndex++;
+                renderQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        // --- RESULT LOGIC ---
+        function showResult() {
+            const totalScore = scores.reduce((a, b) => a + b, 0);
+            document.getElementById('res-date').textContent = new Date().toLocaleDateString('ar-EG');
+            document.getElementById('res-name').textContent = userName;
+            if (userWorkplace) {
+                document.getElementById('res-workplace').textContent = userWorkplace;
+            } else {
+                document.getElementById('res-workplace-container').style.display = 'none';
+            }
+            document.getElementById('res-score-final').textContent = totalScore;
+
+            let resData = {};
+            // Logic derived from React component
+            if (totalScore >= 60) {
+                resData = {
+                    level: "قائد رقمي متقدم",
+                    points: ["جاهز تماماً لقيادة التحول الرقمي.", "تمتلك رؤية استراتيجية واضحة + مهارات تقنية عالية.", "تستخدم الأدوات الرقمية بفعالية لتعزيز الإنتاجية."],
+                    advice: "أنت مناسب جداً لإدارة مشاريع رقمية كبرى وقيادة التغيير المؤسسي. استمر في الابتكار وتوجيه الآخرين.",
+                    color: "text-emerald-600", bg: "bg-emerald-50", border: "border-emerald-200", icon: "award"
+                };
+            } else if (totalScore >= 45) {
+                resData = {
+                    level: "قائد رقمي جيد (يحتاج تطوير)",
+                    points: ["جاهز جزئياً لقيادة المبادرات الرقمية.", "تمتلك الأساسيات لكن تحتاج لتعزيز بعض الجوانب التخصصية.", "تستطيع القيادة ولكن قد تحتاج لدعم في القرارات المعقدة."],
+                    advice: "ركز على تطوير مهاراتك في تحليل البيانات وإدارة التغيير. حاول دمج أدوات جديدة في عملك اليومي.",
+                    color: "text-blue-600", bg: "bg-blue-50", border: "border-blue-200", icon: "activity"
+                };
+            } else if (totalScore >= 30) {
+                resData = {
+                    level: "جاهزية رقمية متوسطة",
+                    points: ["تحتاج إلى زيادة الوعي بأهمية التحول الرقمي.", "تنقصك بعض مهارات التحليل والتقنيات الحديثة.", "غير جاهز حالياً لقيادة مشاريع تحول كبيرة بمفردك."],
+                    advice: "ابدأ بحضور ورش عمل عن التقنيات الحديثة. اقرأ أكثر عن قصص نجاح التحول الرقمي وحاول تطبيق أفكار بسيطة.",
+                    color: "text-amber-600", bg: "bg-amber-50", border: "border-amber-200", icon: "refresh-cw"
+                };
+            } else {
+                resData = {
+                    level: "غير جاهز رقمياً",
+                    points: ["تحتاج إلى تدريب وتأسيس عميق في المهارات الرقمية.", "قد يكون لديك مقاومة للتغيير أو عدم إلمام بالأدوات الأساسية.", "الوضع الحالي لا يسمح بقيادة مبادرات رقمية."],
+                    advice: "تحتاج لخطة تطوير شخصية عاجلة. ابدأ بتعلم الأساسيات التقنية، وكن منفتحاً لتجربة طرق عمل جديدة بدلاً من الطرق التقليدية.",
+                    color: "text-rose-600", bg: "bg-rose-50", border: "border-rose-200", icon: "bar-chart-2"
+                };
+            }
+
+            // Apply Styles & Text
+            const header = document.getElementById('res-header');
+            header.className = `p-10 text-center relative overflow-hidden print:bg-white print:border-b-2 print:border-gray-200 ${resData.bg}`;
+            
+            document.getElementById('res-level').className = `text-3xl md:text-4xl font-extrabold mb-3 tracking-tight ${resData.color}`;
+            document.getElementById('res-level').textContent = resData.level;
+            
+            const badge = document.getElementById('res-badge');
+            badge.className = `inline-flex items-center gap-2 px-5 py-2 rounded-full border bg-white/60 backdrop-blur-sm shadow-sm mt-2 print:bg-transparent print:border-none ${resData.border} ${resData.color}`;
+
+            // Icon update is a bit tricky with Lucide static, we replace the element content or attributes
+            // Ideally we re-render icon, but changing class works if we re-run createIcons
+            const iconEl = document.getElementById('res-icon');
+            iconEl.setAttribute('data-lucide', resData.icon);
+            iconEl.className = `w-16 h-16 ${resData.color}`;
+            
+            // Points
+            const pointsList = document.getElementById('res-points');
+            pointsList.innerHTML = resData.points.map(p => `
+                <li class="flex items-start gap-3 text-gray-600 leading-relaxed">
+                    <i data-lucide="check-circle" class="shrink-0 mt-1 w-5 h-5 ${resData.color}"></i>
+                    <span>${p}</span>
+                </li>
+            `).join('');
+
+            // Advice Box
+            document.getElementById('res-advice-box').className = `rounded-2xl border p-6 print:bg-white print:border-gray-200 ${resData.bg} ${resData.border}`;
+            document.getElementById('res-advice-title').className = `flex items-center gap-2 font-bold mb-3 text-lg ${resData.color}`;
+            document.getElementById('res-advice-text').textContent = resData.advice;
+
+            switchScreen('screen-quiz', 'screen-result');
+        }
+
+        function restartTest() {
+            scores = new Array(15).fill(0);
+            currentQIndex = 0;
+            userName = "";
+            userWorkplace = "";
+            document.getElementById('input-name').value = "";
+            document.getElementById('input-workplace').value = "";
+            
+            // Reset Button
+            loginBtn.disabled = true;
+            loginBtn.classList.add('bg-gray-300', 'cursor-not-allowed');
+            loginBtn.classList.remove('bg-indigo-600', 'hover:bg-indigo-700', 'shadow-indigo-200');
+
+            switchScreen('screen-result', 'screen-login');
+        }
+
+    </script>
+</body>
+</html>
